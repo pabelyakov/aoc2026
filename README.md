@@ -1,91 +1,109 @@
-# Advent of Code 2026 (C#)
+# Advent of Code 2026
 
-Решение Advent of Code 2026 на C# с использованием пакета
-[`AdventOfCodeSupport`](https://www.nuget.org/packages/AdventOfCodeSupport).
+Решение [Advent of Code 2026](https://adventofcode.com/2026) на Go.
 
 ## Структура
 
 ```
-AoC2026/
-├── Program.cs            # точка входа
-└── 2026/
-    ├── Day01.cs          # решение дня
-    ├── Day02.cs          # ...
-    └── Inputs/
-        ├── 01.txt        # инпут дня 1
-        ├── Sample01.txt  # пример из условия
-        └── Sample01P2.txt # пример для части 2 (если отличается)
+main.go                      # точка входа, запуск конкретного дня
+inputs/                      # реальные input'ы дней
+  day01.txt
+internal/input/input.go      # чтение input-файлов (Read, Lines)
+internal/day01/              # решение дня
+  day01.go                   # Part1 / Part2
+  day01_test.go              # юнит-тесты
+  testdata/                  # тестовые input'ы (игнорируются go-инструментами)
+    input.txt
 ```
-
-## Добавление нового дня
-
-1. Создай класс `DayXX.cs` в папке `2026/` с namespace
-   `AoC2026._2026`:
-
-```csharp
-using AdventOfCodeSupport;
-
-namespace AoC2026._2026;
-
-public class DayXX : AdventBase
-{
-    protected override object InternalPart1()
-    {
-        return 42;
-    }
-
-    protected override object InternalPart2()
-    {
-        return "answer";
-    }
-}
-```
-
-Год и день парсятся автоматически из имени класса и namespace:
-`2026` — из сегмента namespace, `XX` — из имени класса.
-
-2. Положи инпут в `2026/Inputs/XX.txt`. Опционально — `SampleXX.txt`
-   (и `SampleXXP2.txt`, если пример для части 2 другой).
 
 ## Запуск
 
-Запускать нужно **из папки проекта** (пакет ищет `.csproj`, поднимаясь
-от текущей директории):
-
 ```bash
-cd AoC2026
-dotnet run            # самый последний день
-dotnet run -- 3       # конкретный день
+# собрать
+go build ./...
+
+# запустить конкретный день
+go run . 1
+
+# запустить все тесты
+go test ./...
+
+# запустить тесты одного дня
+go test ./internal/day01/
 ```
 
-## Полезные возможности
+## Как добавить новый день
 
-- `Input.Text` — весь инпут строкой, `Input.Lines` — по строкам,
-  `Input.Blocks` — по блокам (разделены пустой строкой).
-- Проверка на примерах (бросает исключение при несовпадении):
+1. Создай директорию `internal/dayNN/` (например `internal/day02/`).
+2. Положи реальный input в `inputs/dayNN.txt`.
+3. Положи тестовый input в `internal/dayNN/testdata/input.txt`.
+4. Создай `dayNN.go`:
 
-```csharp
-day.Part1Sample(6).Part2Sample(3);
+```go
+package day02
+
+type Day struct{}
+
+func (Day) Part1(input string) int {
+	return 0
+}
+
+func (Day) Part2(input string) int {
+	return 0
+}
 ```
 
-- Бенчмарк (запускать в Release):
+4. Создай `dayNN_test.go`:
 
-```csharp
-day.Benchmark();
+```go
+package day02
+
+import (
+	"testing"
+
+	"aoc2026/internal/input"
+)
+
+func TestPart1(t *testing.T) {
+	data, err := input.Read("testdata/input.txt")
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	if got := (Day{}).Part1(data); got != 0 {
+		t.Fatalf("Part1 = %d", got)
+	}
+}
+
+func TestPart2(t *testing.T) {
+	data, err := input.Read("testdata/input.txt")
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	if got := (Day{}).Part2(data); got != 0 {
+		t.Fatalf("Part2 = %d", got)
+	}
+}
 ```
 
-- Скачивание инпута и отправка ответов. Сначала задай session-cookie:
+5. Зарегистрируй день в `main.go`:
 
-```bash
-dotnet user-secrets init
-dotnet user-secrets set "session" "<cookie>"
+```go
+import "aoc2026/internal/day02"
+
+var days = map[int]Day{
+	1: day01.Day{},
+	2: day02.Day{},
+}
 ```
 
-```csharp
-await day.DownloadInputAsync();   // скачать инпут
-await day.SubmitPart1Async();     // отправить ответ
-await day.CheckPart1Async();      // сверить с ранее принятым ответом
-```
+6. Проверь: `go test ./...` и `go run . 2`.
 
-Cookie берётся на `adventofcode.com`: DevTools → Application → Cookies →
-значение `session`.
+## Полезные хелперы в `internal/input`
+
+```go
+input.Read("inputs/day01.txt")          // string — весь файл без хвостового \n
+input.Lines("inputs/day01.txt")         // []string — файл, разбитый по строкам
+input.Read("testdata/input.txt")        // в тестах путь относительно пакета
+```
