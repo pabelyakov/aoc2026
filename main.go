@@ -6,6 +6,17 @@ import (
 	"strconv"
 
 	"aoc2026/internal/day01"
+	"aoc2026/internal/day02"
+	"aoc2026/internal/day03"
+	"aoc2026/internal/day04"
+	"aoc2026/internal/day05"
+	"aoc2026/internal/day06"
+	"aoc2026/internal/day07"
+	"aoc2026/internal/day08"
+	"aoc2026/internal/day09"
+	"aoc2026/internal/day10"
+	"aoc2026/internal/day11"
+	"aoc2026/internal/day12"
 	"aoc2026/internal/input"
 )
 
@@ -15,7 +26,18 @@ type Day interface {
 }
 
 var days = map[int]Day{
-	1: day01.Day{},
+	1:  day01.Day{},
+	2:  day02.Day{},
+	3:  day03.Day{},
+	4:  day04.Day{},
+	5:  day05.Day{},
+	6:  day06.Day{},
+	7:  day07.Day{},
+	8:  day08.Day{},
+	9:  day09.Day{},
+	10: day10.Day{},
+	11: day11.Day{},
+	12: day12.Day{},
 }
 
 func main() {
