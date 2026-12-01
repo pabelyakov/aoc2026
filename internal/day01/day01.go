@@ -18,7 +18,7 @@ func (Day) Part2(input string) int {
 	return solve(input, false)
 }
 
-func solve(input string, mostFrequent bool) int {
+func solve(input string, descending bool) int {
 	counts := make(map[int]int)
 	for _, line := range strings.Split(input, "\n") {
 		if line == "" {
@@ -40,7 +40,7 @@ func solve(input string, mostFrequent bool) int {
 		pairs = append(pairs, pair{key: k, count: v})
 	}
 	sort.Slice(pairs, func(i, j int) bool {
-		if mostFrequent {
+		if descending {
 			return pairs[i].count > pairs[j].count
 		}
 		return pairs[i].count < pairs[j].count

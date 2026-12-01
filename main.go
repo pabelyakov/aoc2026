@@ -3,7 +3,9 @@ package main
 import (
 	"fmt"
 	"os"
+	"sort"
 	"strconv"
+	"time"
 
 	"aoc2026/internal/day01"
 	"aoc2026/internal/day02"
@@ -42,8 +44,8 @@ var days = map[int]Day{
 
 func main() {
 	if len(os.Args) < 2 {
-		fmt.Println("usage: go run . <day>")
-		os.Exit(1)
+		runAll()
+		return
 	}
 
 	n, err := strconv.Atoi(os.Args[1])
@@ -64,6 +66,36 @@ func main() {
 		os.Exit(1)
 	}
 
-	fmt.Printf("Day %d Part 1: %d\n", n, d.Part1(data))
-	fmt.Printf("Day %d Part 2: %d\n", n, d.Part2(data))
+	runDay(n, d, data)
+}
+
+func runAll() {
+	keys := make([]int, 0, len(days))
+	for k := range days {
+		keys = append(keys, k)
+	}
+	sort.Ints(keys)
+
+	for _, n := range keys {
+		d := days[n]
+		data, err := input.Read(fmt.Sprintf("inputs/day%02d.txt", n))
+		if err != nil {
+			fmt.Printf("day %d: reading input: %v\n", n, err)
+			continue
+		}
+		runDay(n, d, data)
+	}
+}
+
+func runDay(n int, d Day, data string) {
+	start := time.Now()
+	part1 := d.Part1(data)
+	part1Time := time.Since(start)
+
+	start = time.Now()
+	part2 := d.Part2(data)
+	part2Time := time.Since(start)
+
+	fmt.Printf("Day %d Part 1: %d (%s)\n", n, part1, part1Time)
+	fmt.Printf("Day %d Part 2: %d (%s)\n", n, part2, part2Time)
 }
