@@ -7,18 +7,18 @@ import (
 	"strconv"
 	"time"
 
-	"aoc2026/internal/day01"
-	"aoc2026/internal/day02"
-	"aoc2026/internal/day03"
-	"aoc2026/internal/day04"
-	"aoc2026/internal/day05"
-	"aoc2026/internal/day06"
-	"aoc2026/internal/day07"
-	"aoc2026/internal/day08"
-	"aoc2026/internal/day09"
-	"aoc2026/internal/day10"
-	"aoc2026/internal/day11"
-	"aoc2026/internal/day12"
+	"aoc2026/internal/days/day01"
+	"aoc2026/internal/days/day02"
+	"aoc2026/internal/days/day03"
+	"aoc2026/internal/days/day04"
+	"aoc2026/internal/days/day05"
+	"aoc2026/internal/days/day06"
+	"aoc2026/internal/days/day07"
+	"aoc2026/internal/days/day08"
+	"aoc2026/internal/days/day09"
+	"aoc2026/internal/days/day10"
+	"aoc2026/internal/days/day11"
+	"aoc2026/internal/days/day12"
 	"aoc2026/internal/input"
 )
 
@@ -90,12 +90,12 @@ func runAll() {
 func runDay(n int, d Day, data string) {
 	start := time.Now()
 	part1 := d.Part1(data)
-	part1Time := time.Since(start)
+	part1SolveTime := time.Since(start)
 
 	start = time.Now()
 	part2 := d.Part2(data)
-	part2Time := time.Since(start)
+	part2SolveTime := time.Since(start)
 
-	fmt.Printf("Day %d Part 1: %d (%s)\n", n, part1, part1Time)
-	fmt.Printf("Day %d Part 2: %d (%s)\n", n, part2, part2Time)
+	fmt.Printf("Day %d Part 1: %d (%s)\n", n, part1, part1SolveTime)
+	fmt.Printf("Day %d Part 2: %d (%s)\n", n, part2, part2SolveTime)
 }
