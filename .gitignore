@@ -1,0 +1,17 @@
+# Binaries
+/aoc2026
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+/bin/
+/dist/
+
+# Test and coverage output
+*.out
+coverage.*
+
+# Go workspace
+go.work
+go.work.sum
