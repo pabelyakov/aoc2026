@@ -2,8 +2,6 @@ package day02
 
 import (
 	"testing"
-
-	"aoc2026/internal/input"
 )
 
 func TestPart1(t *testing.T) {
@@ -25,14 +23,19 @@ func TestPart1(t *testing.T) {
 }
 
 func TestPart2(t *testing.T) {
-	data, err := input.Read("testdata/input.txt")
-	if err != nil {
-		t.Fatal(err)
+	got1 := (Day{}).Part2("vrvbvg")
+	want1 := 33
+	if got1 != want1 {
+		t.Fatalf("Part2 Case 1 = %d, want %d", got1, want1)
 	}
-
-	got := (Day{}).Part2(data)
-	want := 2
-	if got != want {
-		t.Fatalf("Part2 = %d, want %d", got, want)
+	got2 := (Day{}).Part2("groovyyoyo")
+	want2:= 55
+	if got2 != want2 {
+		t.Fatalf("Part2 Case 2 = %d, want %d", got2, want2)
+	}
+	got3 := (Day{}).Part2("roygbvroygbvroygbv")
+	want3 := 103
+	if got3 != want3 {
+		t.Fatalf("Part2 Case 3 = %d, want %d", got3, want3)
 	}
 }

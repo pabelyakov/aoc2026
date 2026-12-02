@@ -37,5 +37,13 @@ func (Day) Part1(input string) int {
 }
 
 func (Day) Part2(input string) int {
+	instructions := make(map[rune]int);
+	roadLength := 0
+	for _, instruction := range input {
+		instructions[instruction]++
+	}
+	
+
+
 	return 2
 }
