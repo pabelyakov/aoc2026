@@ -1,9 +1,5 @@
 package day02
 
-import (
-	"fmt"
-)
-
 type Day struct{}
 
 // r 
@@ -23,23 +19,18 @@ var road = map[rune]int{
 };
 
 
+// roygbv - 11
 func (Day) Part1(input string) int {
 	roadLength := 0
 	currentIndex := 0
-	for i, nextRune := range input {
-    	fmt.Printf("байт %d: символ %c\n", i, nextRune)
+	for _, nextRune := range input {
 		nextIndex := road[nextRune];
+		
 		if (currentIndex == nextIndex) {
 			roadLength+=6
-			continue
-		} else if (nextIndex < currentIndex) {
-			roadLength+=6
+		} else {
+			roadLength += (nextIndex - currentIndex + 6) % 6
 		}
-		lenght := nextIndex - currentIndex
-		if (lenght < 0) {
-			lenght = - lenght
-		}
-		roadLength += lenght
 		currentIndex = nextIndex
 	}
 	return roadLength
