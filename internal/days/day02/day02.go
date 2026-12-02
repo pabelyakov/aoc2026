@@ -1,6 +1,8 @@
 package day02
 
-import "fmt"
+import (
+	"fmt"
+)
 
 type Day struct{}
 
@@ -29,9 +31,15 @@ func (Day) Part1(input string) int {
 		nextIndex := road[nextRune];
 		if (currentIndex == nextIndex) {
 			roadLength+=6
-		} else {
-			roadLength += nextIndex - currentIndex
+			continue
+		} else if (nextIndex < currentIndex) {
+			roadLength+=6
 		}
+		lenght := nextIndex - currentIndex
+		if (lenght < 0) {
+			lenght = - lenght
+		}
+		roadLength += lenght
 		currentIndex = nextIndex
 	}
 	return roadLength
