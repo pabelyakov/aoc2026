@@ -1,13 +1,42 @@
 package day02
 
+import "fmt"
+
 type Day struct{}
 
-// Part1 multiplies the three most frequent numbers in the input.
+// r 
+// o
+// y
+// g
+// b
+// v
+
+var road = map[rune]int{
+    'r': 0,
+    'o': 1,
+    'y': 2,
+    'g': 3,
+    'b': 4,
+    'v': 5,
+};
+
+
 func (Day) Part1(input string) int {
-	return 1
+	roadLength := 0
+	currentIndex := 0
+	for i, nextRune := range input {
+    	fmt.Printf("байт %d: символ %c\n", i, nextRune)
+		nextIndex := road[nextRune];
+		if (currentIndex == nextIndex) {
+			roadLength+=6
+		} else {
+			roadLength += nextIndex - currentIndex
+		}
+		currentIndex = nextIndex
+	}
+	return roadLength
 }
 
-// Part2 multiplies the three least frequent numbers in the input.
 func (Day) Part2(input string) int {
 	return 2
 }
